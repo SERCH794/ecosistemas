@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de Residuos Sólidos - NADF-024-AMBT-2013</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde: #2ecc71;
+            --beige: #e6d3a7;
+            --gris: #7f8c8d;
+            --transparente: rgba(255, 255, 255, 0.8);
+            --azul-oscuro: #2c3e50;
+            --azul-claro: #3498db;
+            --blanco: #ffffff;
+            --gris-claro: #ecf0f1;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-claro) 100%);
+            color: var(--blanco);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px var(--sombra);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px var(--sombra);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            border-left: 5px solid var(--azul-claro);
+        }
+
+        .intro h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* Sección especial de botes gris y verde */
+        .special-bins {
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 25px var(--sombra);
+            text-align: center;
+        }
+
+        .special-bins h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .bins-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .bin-item {
+            width: 280px;
+            text-align: center;
+        }
+
+        .bin-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .bin-circle:hover {
+            transform: scale(1.05);
+        }
+
+        .green-bin {
+            background-color: var(--verde);
+            color: white;
+        }
+
+        .gray-bin {
+            background-color: var(--gris);
+            color: white;
+        }
+
+        .bin-icon {
+            font-size: 5rem;
+        }
+
+        .bin-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--azul-oscuro);
+        }
+
+        .bin-content {
+            text-align: left;
+            background-color: var(--gris-claro);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .bin-content ul {
+            list-style-type: none;
+        }
+
+        .bin-content li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .bin-content li:last-child {
+            border-bottom: none;
+        }
+
+        .bin-content li i {
+            margin-right: 10px;
+            color: var(--azul-claro);
+            margin-top: 3px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background-color: var(--azul-oscuro);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .comparison-table tr:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .color-sample {
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .waste-classification {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .waste-type {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px var(--sombra);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .waste-type:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .waste-header {
+            padding: 20px;
+            color: var(--blanco);
+            text-align: center;
+            position: relative;
+        }
+
+        .waste-header h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .waste-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .organic .waste-header {
+            background-color: var(--verde);
+        }
+
+        .paper .waste-header {
+            background-color: var(--beige);
+            color: #333;
+        }
+
+        .metal .waste-header {
+            background-color: var(--gris);
+        }
+
+        .toxic .waste-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .waste-body {
+            padding: 25px;
+        }
+
+        .waste-body ul {
+            list-style-type: none;
+        }
+
+        .waste-body li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .waste-body li:last-child {
+            border-bottom: none;
+        }
+
+        .waste-body li i {
+            margin-right: 10px;
+            color: var(--azul-claro);
+        }
+
+        .color-indicator {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: var(--gris-claro);
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .r-principles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .r-tag {
+            padding: 8px 15px;
+            background-color: var(--azul-claro);
+            color: var(--blanco);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 3px 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .chart-container {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--sombra);
+            margin-bottom: 50px;
+        }
+
+        .chart-container h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .chart-container h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--azul-claro);
+        }
+
+        .chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--gris-claro);
+        }
+
+        .chart-color {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: rgba(0, 0, 0, 0.7);
+            font-weight: bold;
+        }
+
+        .chart-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .chart-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--azul-claro);
+            margin-bottom: 10px;
+        }
+
+        .norma-info {
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .waste-classification, .bins-container {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .bin-item {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .intro, .special-bins {
+                padding: 20px;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .waste-type, .bin-item {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .organic { animation-delay: 0.1s; }
+        .paper { animation-delay: 0.2s; }
+        .metal { animation-delay: 0.3s; }
+        .toxic { animation-delay: 0.4s; }
+
+        /* Efectos adicionales */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-recycle"></i> Clasificación de Residuos Sólidos</h1>
+            <p class="subtitle">Según la Norma NADF-024-AMBT-2013 - Separación de residuos orgánicos e inorgánicos</p>
+        </header>
+
+        <section class="intro">
+            <h2><i class="fas fa-info-circle"></i> ¿Por qué es importante clasificar los residuos?</h2>
+            <p>La correcta clasificación de residuos sólidos es fundamental para <span class="highlight">proteger el medio ambiente</span>, <span class="highlight">promover el reciclaje</span> y <span class="highlight">reducir la contaminación</span>. Según la norma NADF-024-AMBT-2013, los residuos se clasifican en diferentes categorías según su composición, lo que facilita su tratamiento y disposición final adecuada.</p>
+            <p>Esta página te guiará en la identificación de los diferentes tipos de residuos y sus colores de contenedores correspondientes, así como las <span class="highlight">5R aplicables</span> (Rechazar, Reducir, Reutilizar, Reciclar y Recuperar) para cada categoría.</p>
+        </section>
+
+        <!-- Nueva sección: Botes Gris y Verde -->
+        <section class="special-bins">
+            <h2><i class="fas fa-trash-alt"></i> Botes de Clasificación Principal</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem;">La clasificación básica de residuos se realiza principalmente en dos botes: el <strong>VERDE</strong> para residuos orgánicos y el <strong>GRIS</strong> para residuos inorgánicos.</p>
+            
+            <div class="bins-container">
+                <div class="bin-item">
+                    <div class="bin-circle green-bin">
+                        <i class="fas fa-leaf bin-icon"></i>
+                    </div>
+                    <div class="bin-title">Bote VERDE</div>
+                    <div class="bin-content">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Residuos Orgánicos</strong></li>
+                            <li><i class="fas fa-apple-alt"></i> Restos de comida</li>
+                            <li><i class="fas fa-seedling"></i> Cáscaras de frutas y verduras</li>
+                            <li><i class="fas fa-tree"></i> Residuos de jardín</li>
+                            <li><i class="fas fa-coffee"></i> Residuos de café y té</li>
+                            <li><i class="fas fa-bread-slice"></i> Pan y productos de harina</li>
+                        </ul>
+                        <div style="margin-top: 15px;">
+                            <strong><i class="fas fa-recycle"></i> Beneficios:</strong> Se pueden convertir en compostaje para fertilizar plantas y jardines.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bin-item">
+                    <div class="bin-circle gray-bin">
+                        <i class="fas fa-trash bin-icon"></i>
+                    </div>
+                    <div class="bin-title">Bote GRIS</div>
+                    <div class="bin-content">
+                        <ul>
+                            <li><i class="fas fa-check"></i> <strong>Residuos Inorgánicos</strong></li>
+                            <li><i class="fas fa-plastic"></i> Plásticos (botellas, envases)</li>
+                            <li><i class="fas fa-newspaper"></i> Papel y cartón</li>
+                            <li><i class="fas fa-wine-bottle"></i> Vidrio (botellas, frascos)</li>
+                            <li><i class="fas fa-cogs"></i> Metales (latas, aluminio)</li>
+                            <li><i class="fas fa-tshirt"></i> Textiles (ropa vieja)</li>
+                            <li><i class="fas fa-box"></i> Envases tetra pack</li>
+                        </ul>
+                        <div style="margin-top: 15px;">
+                            <strong><i class="fas fa-recycle"></i> Beneficios:</strong> Materiales reciclables que pueden tener una segunda vida útil.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Bote VERDE (Orgánico)</th>
+                        <th>Bote GRIS (Inorgánico)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Color</strong></td>
+                        <td><span class="color-sample" style="background-color: var(--verde);"></span> VERDE</td>
+                        <td><span class="color-sample" style="background-color: var(--gris);"></span> GRIS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tipo de residuos</strong></td>
+                        <td>Biodegradables, se descomponen naturalmente</td>
+                        <td>No biodegradables, requieren procesamiento especial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Destino final</strong></td>
+                        <td>Compostaje o relleno sanitario</td>
+                        <td>Reciclaje, reutilización o disposición especial</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tiempo de descomposición</strong></td>
+                        <td>Semanas a meses</td>
+                        <td>Años a siglos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Impacto ambiental</strong></td>
+                        <td>Bajo si se gestiona correctamente</td>
+                        <td>Alto si no se recicla adecuadamente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5R aplicables</strong></td>
+                        <td>Reutilizar (composta), Reducir</td>
+                        <td>Reciclar, Reutilizar, Reducir</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 30px; padding: 20px; background-color: rgba(46, 204, 113, 0.1); border-radius: 10px; border-left: 4px solid var(--verde);">
+                <h3 style="color: var(--azul-oscuro); margin-bottom: 10px;"><i class="fas fa-lightbulb"></i> Consejo Práctico</h3>
+                <p>Recuerda siempre lavar los envases antes de depositarlos en el bote GRIS para facilitar el proceso de reciclaje. Los residuos orgánicos del bote VERDE deben estar libres de plásticos u otros materiales no biodegradables.</p>
+            </div>
+        </section>
+
+        <section class="waste-classification">
+            <div class="waste-type organic">
+                <div class="waste-header">
+                    <i class="waste-icon fas fa-leaf"></i>
+                    <h3>Residuos Orgánicos</h3>
+                </div>
+                <div class="waste-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Posibles desechos:</strong> Restos de comida, cáscaras de frutas y verduras, residuos de jardín</li>
+                        <li>
+                            <div class="color-indicator">
+                                <div class="color-box" style="background-color: var(--verde);"></div>
+                                <div><strong>Color del contenedor:</strong> VERDE</div>
+                            </div>
+                        </li>
+                        <li><i class="fas fa-recycle"></i> <strong>Aplicable (5R):</strong></li>
+                    </ul>
+                    <div class="r-principles">
+                        <span class="r-tag">Reutilizar (composta)</span>
+                        <span class="r-tag">Reducir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waste-type paper">
+                <div class="waste-header">
+                    <i class="waste-icon fas fa-file-alt"></i>
+                    <h3>Papel y Cartón</h3>
+                </div>
+                <div class="waste-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Posibles desechos:</strong> Hojas impresas, cajas de empaques, papel de notas, periódicos</li>
+                        <li>
+                            <div class="color-indicator">
+                                <div class="color-box" style="background-color: var(--beige);"></div>
+                                <div><strong>Color del contenedor:</strong> BEIGE</div>
+                            </div>
+                        </li>
+                        <li><i class="fas fa-recycle"></i> <strong>Aplicable (5R):</strong></li>
+                    </ul>
+                    <div class="r-principles">
+                        <span class="r-tag">Reciclar</span>
+                        <span class="r-tag">Reutilizar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waste-type metal">
+                <div class="waste-header">
+                    <i class="waste-icon fas fa-cogs"></i>
+                    <h3>Metales</h3>
+                </div>
+                <div class="waste-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Posibles desechos:</strong> Partes metálicas de dispositivos, conectores, cables deteriorados, latas</li>
+                        <li>
+                            <div class="color-indicator">
+                                <div class="color-box" style="background-color: var(--gris);"></div>
+                                <div><strong>Color del contenedor:</strong> GRIS</div>
+                            </div>
+                        </li>
+                        <li><i class="fas fa-recycle"></i> <strong>Aplicable (5R):</strong></li>
+                    </ul>
+                    <div class="r-principles">
+                        <span class="r-tag">Reducir</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waste-type toxic">
+                <div class="waste-header">
+                    <i class="waste-icon fas fa-skull-crossbones"></i>
+                    <h3>Tóxicos o Peligrosos</h3>
+                </div>
+                <div class="waste-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Posibles desechos:</strong> Cartuchos de tinta vacíos, pilas usadas, baterías de laptop o mouse, productos químicos</li>
+                        <li>
+                            <div class="color-indicator">
+                                <div class="color-box" style="background-color: var(--transparente); border: 2px dashed #e74c3c;"></div>
+                                <div><strong>Color del contenedor:</strong> TRANSPARENTE</div>
+                            </div>
+                        </li>
+                        <li><i class="fas fa-recycle"></i> <strong>Aplicable (5R):</strong></li>
+                    </ul>
+                    <div class="r-principles">
+                        <span class="r-tag">Reducir</span>
+                        <span class="r-tag">Rechazar</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-container">
+            <h2><i class="fas fa-palette"></i> Guía de Colores para Clasificación de Residuos</h2>
+            <div class="chart">
+                <div class="chart-item">
+                    <div class="chart-color" style="background-color: var(--verde);">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="chart-info">
+                        <h4>Contenedor VERDE</h4>
+                        <p><strong>Residuos Orgánicos:</strong> Restos de comida, cáscaras de frutas, residuos de jardín. Aplican las R: Reutilizar (composta) y Reducir.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="chart-color" style="background-color: var(--beige);">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="chart-info">
+                        <h4>Contenedor BEIGE</h4>
+                        <p><strong>Papel y Cartón:</strong> Hojas impresas, cajas, papel de notas. Aplican las R: Reciclar y Reutilizar.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="chart-color" style="background-color: var(--gris);">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="chart-info">
+                        <h4>Contenedor GRIS</h4>
+                        <p><strong>Metales:</strong> Partes metálicas, conectores, cables deteriorados. Aplica la R: Reducir.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="chart-color" style="background-color: var(--transparente); border: 2px dashed #e74c3c;">
+                        <i class="fas fa-skull-crossbones"></i>
+                    </div>
+                    <div class="chart-info">
+                        <h4>Contenedor TRANSPARENTE</h4>
+                        <p><strong>Tóxicos o Peligrosos:</strong> Cartuchos de tinta, pilas, baterías. Aplican las R: Reducir y Rechazar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">
+                <i class="fas fa-globe-americas"></i> ECO-CLASSIFY
+            </div>
+            <p>Página educativa sobre clasificación de residuos sólidos según norma NADF-024-AMBT-2013</p>
+            <p class="norma-info">Norma Ambiental para el Distrito Federal NADF-024-AMBT-2013</p>
+            <p><i class="far fa-copyright"></i> 2025 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto de animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const wasteTypes = document.querySelectorAll('.waste-type');
+            const binItems = document.querySelectorAll('.bin-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            wasteTypes.forEach(type => {
+                type.style.opacity = '0';
+                type.style.transform = 'translateY(20px)';
+                type.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(type);
+            });
+            
+            binItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+
+            // Efecto de resaltado al pasar el cursor sobre los principios R
+            const rTags = document.querySelectorAll('.r-tag');
+            rTags.forEach(tag => {
+                tag.addEventListener('mouseenter', function() {
+                    this.classList.add('pulse');
+                });
+                
+                tag.addEventListener('mouseleave', function() {
+                    this.classList.remove('pulse');
+                });
+            });
+            
+            // Efecto hover para los círculos de botes
+            const binCircles = document.querySelectorAll('.bin-circle');
+            binCircles.forEach(circle => {
+                circle.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05) rotate(5deg)';
+                });
+                
+                circle.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
